@@ -323,6 +323,11 @@
 
     if-eqz p1, :done
 
+    # touka fix: 交付前校验 surface 有效性，避免向引擎传递已释放的 surface
+    invoke-virtual {p1}, Landroid/view/Surface;->isValid()Z
+    move-result v0
+    if-eqz v0, :done
+
     invoke-virtual {p0}, Landroid/app/Fragment;->getActivity()Landroid/app/Activity;
     move-result-object v0
 

@@ -3554,13 +3554,18 @@
     invoke-static {v0, p1}, Lcom/hsae/d531mc/carlife/manager/CarLifeManager;->access$2702(Lcom/hsae/d531mc/carlife/manager/CarLifeManager;I)I
 
     .line 2205
-    iget-object v0, p0, Lcom/hsae/d531mc/carlife/manager/CarLifeManager$7;->this$0:Lcom/hsae/d531mc/carlife/manager/CarLifeManager;
+    iget-object v0, p0,Lcom/hsae/d531mc/carlife/manager/CarLifeManager$7;->this$0:Lcom/hsae/d531mc/carlife/manager/CarLifeManager;
 
+    # touka fix: 防止 width<=0 时除零崩溃（异常回调时用安全值 960）
+    const/4 v1, 0x1
+    if-gt p1, v1, :have_width
+    const/16 p1, 0x3c0
+    :have_width
     mul-int/lit16 v1, p2, 0x3c0
 
     div-int/2addr v1, p1
 
-    invoke-static {v0, v1}, Lcom/hsae/d531mc/carlife/manager/CarLifeManager;->access$2802(Lcom/hsae/d531mc/carlife/manager/CarLifeManager;I)I
+    invoke-static {v0, v1},Lcom/hsae/d531mc/carlife/manager/CarLifeManager;->access$2802(Lcom/hsae/d531mc/carlife/manager/CarLifeManager;I)I
 
     .line 2206
     iget-object v0, p0, Lcom/hsae/d531mc/carlife/manager/CarLifeManager$7;->this$0:Lcom/hsae/d531mc/carlife/manager/CarLifeManager;
