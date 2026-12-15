@@ -130,6 +130,12 @@
     invoke-static {v0, v1}, Ltouka/carlife/Hack;->access$400(Ltouka/carlife/Hack;I)V
     goto :goto_0
 
+    :sswitch_12
+    # btn_check_update (0x83) -> 检查更新
+    iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
+    invoke-static {v0}, Ltouka/carlife/Hack;->access$500(Ltouka/carlife/Hack;)V
+    goto :goto_0
+
     :sswitch_data_0
     .sparse-switch
         0x7f080076 -> :sswitch_5
@@ -144,5 +150,6 @@
         0x7f080080 -> :sswitch_9
         0x7f080081 -> :sswitch_10
         0x7f080082 -> :sswitch_11
+        0x7f080083 -> :sswitch_12
     .end sparse-switch
 .end method
