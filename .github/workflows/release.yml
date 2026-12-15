@@ -1,0 +1,102 @@
+# KT3 CarLife 自动构建发布流水线
+# 触发：push 到 master → apktool 打包 smali 工程 → 飞思卡尔平台签名 → 发布 GitHub Release
+# 附件名：carlife1.0.apk（版本号见 scripts/gen-release-notes.sh，升级版本时同步修改）
+name: Build & FSL Release
+
+on:
+  push:
+    branches: [ master ]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - '**/*.md'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 安装 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 下载 apktool 2.9.3（与本地反编译版本一致）
+        run: |
+          curl -sfL -o /tmp/apktool.jar \
+            https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar
+          [ -s /tmp/apktool.jar ] || { echo "::error::apktool 下载失败"; exit 1; }
+          java -jar /tmp/apktool.jar --version
+
+      - name: 确保安卓 SDK build-tools 33.0.2
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "build-tools;33.0.2" >/dev/null
+          echo "build-tools 就绪"
+
+      # 飞思卡尔平台私钥不进仓库，以 base64 形式存放在仓库 Secrets：
+      #   FSL_PK8_B64 = platform.pk8 的 base64
+      #   FSL_PEM_B64 = platform.x509.pem 的 base64
+      - name: 还原飞思卡尔签名密钥
+        run: |
+          mkdir -p /tmp/fsl
+          printf '%s' "$FSL_PK8_B64" | base64 -d > /tmp/fsl/platform.pk8
+          printf '%s' "$FSL_PEM_B64" | base64 -d > /tmp/fsl/platform.x509.pem
+          [ -s /tmp/fsl/platform.pk8 ]     || { echo "::error::Secret FSL_PK8_B64 缺失或无效"; exit 1; }
+          [ -s /tmp/fsl/platform.x509.pem ] || { echo "::error::Secret FSL_PEM_B64 缺失或无效"; exit 1; }
+          echo "飞思卡尔密钥已还原"
+        env:
+          FSL_PK8_B64: ${{ secrets.FSL_PK8_B64 }}
+          FSL_PEM_B64: ${{ secrets.FSL_PEM_B64 }}
+
+      - name: apktool 打包 smali 工程
+        run: |
+          java -jar /tmp/apktool.jar b "$GITHUB_WORKSPACE" -o /tmp/carlife-unsigned.apk
+          ls -la /tmp/carlife-unsigned.apk
+
+      - name: zipalign 对齐 + 飞思卡尔平台签名
+        run: |
+          set -euo pipefail
+          BT="$ANDROID_HOME/build-tools/33.0.2"
+          OUT="/tmp/carlife1.0.apk"
+
+          "$BT/zipalign" -f -p 4 /tmp/carlife-unsigned.apk /tmp/carlife-aligned.apk
+          "$BT/apksigner" sign \
+            --key /tmp/fsl/platform.pk8 --cert /tmp/fsl/platform.x509.pem \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled false \
+            --out "$OUT" /tmp/carlife-aligned.apk
+
+          echo "== 签名校验 =="
+          "$BT/apksigner" verify --print-certs "$OUT" | head -8
+          cp "$OUT" "$GITHUB_WORKSPACE/carlife1.0.apk"
+          echo "APK_FILE=$GITHUB_WORKSPACE/carlife1.0.apk" >> "$GITHUB_ENV"
+
+      - name: 生成修改说明
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: bash scripts/gen-release-notes.sh /tmp/release-notes.md
+
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="build-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" "$APK_FILE" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "KT3 CarLife 1.0 · build ${GITHUB_RUN_NUMBER}" \
+            --notes-file /tmp/release-notes.md \
+            --latest
+          echo "Release 已发布: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
