@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@drawable/background" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <SurfaceView android:id="@id/surface_carlife" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <RelativeLayout android:id="@id/layout_connecting_100" android:background="@drawable/background" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:background="@drawable/progress_7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:contentDescription="@string/success_description" />
+        <TextView android:textSize="24.0sp" android:textColor="#ff0257ff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="370.0dip" android:text="@string/connecting_100" android:layout_centerHorizontal="true" />
+    </RelativeLayout>
+</FrameLayout>

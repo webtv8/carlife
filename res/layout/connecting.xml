@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@drawable/background" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/image_progress" android:background="@null" android:layout_width="165.0dip" android:layout_height="165.0dip" android:layout_centerInParent="true" android:contentDescription="@string/success_description" />
+    <TextView android:textSize="24.0sp" android:textColor="#ff0257ff" android:id="@id/text_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="22.0dip" android:layout_below="@id/image_progress" android:layout_centerHorizontal="true" />
+    <ImageView android:id="@id/image_baidu_loading" android:background="@drawable/car_ic_loading_2" android:visibility="gone" android:layout_width="165.0dip" android:layout_height="30.0dip" android:layout_marginTop="2.0dip" android:layout_below="@id/image_progress" android:layout_centerHorizontal="true" />
+</RelativeLayout>

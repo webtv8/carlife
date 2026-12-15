@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="wrap_content" android:layout_height="520.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:background="@drawable/exit_popup_backgroud" android:layout_width="487.0dip" android:layout_height="266.0dip" android:layout_marginTop="186.0dip">
+        <TextView android:textSize="40.0sp" android:textStyle="bold" android:textColor="#ff444c50" android:id="@id/dialog_text_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="30.0dip" android:text="@string/text_dialog_exit" android:layout_centerHorizontal="true" />
+        <TextView android:textSize="32.0sp" android:textColor="#ff5c6162" android:id="@id/dialog_text_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="106.0dip" android:text="@string/text_dialog_query" android:layout_centerHorizontal="true" />
+        <Button android:textSize="32.0sp" android:textColor="#ff007afe" android:id="@id/dialog_btn_confirm" android:background="@drawable/dialog_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="176.0dip" android:text="@string/text_dialog_confirm" android:layout_marginStart="30.0dip" />
+        <Button android:textSize="32.0sp" android:textColor="#ff151515" android:id="@id/dialog_btn_cancel" android:background="@drawable/dialog_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="176.0dip" android:text="@string/text_dialog_cancel" android:layout_marginStart="254.0dip" />
+    </RelativeLayout>
+</RelativeLayout>

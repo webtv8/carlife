@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@drawable/background" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Button android:id="@id/btn_exit" android:background="@drawable/exit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32.0dip" android:layout_marginStart="41.0dip" />
+    <TextView android:textSize="32.0sp" android:textColor="@drawable/help" android:layout_gravity="end|center|top" android:id="@id/btn_help" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="30.0dip" android:text="@string/text_help" android:layout_marginEnd="65.0dip" />
+    <ImageView android:layout_gravity="center_horizontal" android:id="@id/no_device_Frag_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="155.0dip" android:src="@drawable/car_phone" android:contentDescription="@string/no_device_content1" />
+    <TextView android:textSize="28.0sp" android:textColor="#ffd4d4d4" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/text_no_device" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="140.0dip" android:layout_marginTop="370.0dip" android:layout_marginRight="140.0dip" android:text="@string/no_device_content1" android:lineSpacingExtra="10.0dip" />
+</FrameLayout>

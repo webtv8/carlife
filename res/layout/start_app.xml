@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@drawable/background" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Button android:id="@id/btn_exit" android:background="@drawable/exit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="85.0dip" android:layout_marginStart="55.0dip" />
+    <Button android:layout_gravity="end" android:id="@id/btn_help" android:background="@drawable/help" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="85.0dip" android:layout_marginEnd="55.0dip" />
+    <ImageView android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="230.0dip" android:src="@drawable/phone" android:contentDescription="@string/qr_code" />
+    <TextView android:textSize="40.0sp" android:textColor="@android:color/white" android:gravity="center" android:id="@id/text_start_app" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="140.0dip" android:text="@string/start_app_content" />
+    <Button android:textSize="40.0sp" android:textColor="@drawable/btn_text_color" android:layout_gravity="center_horizontal" android:id="@id/btn_start_app" android:background="@drawable/start_app" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="470.0dip" android:text="@string/start_app" />
+</FrameLayout>
