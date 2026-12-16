@@ -99,8 +99,5 @@ Please try again after ending the call"</string>
     <string name="text_render_mode">投屏渲染模式</string>
     <string name="text_render_gpu">GPU渲染</string>
     <string name="text_render_cpu">CPU渲染</string>
-    <string name="text_check_update">检查更新</string>
     <string name="text_vehicle_note">本应用为 2021 款北京现代 IX35 专用</string>
-    <string name="text_repo_label">GitHub 仓库地址</string>
-    <string name="text_repo_url_value">https://github.com/webtv8/carlife</string>
 </resources>

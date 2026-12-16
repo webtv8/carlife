@@ -20,8 +20,6 @@
 
 .field private btnRenderGpu:Landroid/widget/Button;
 
-.field private btnCheckUpdate:Landroid/widget/Button;
-
 .field private btnModeFloat:Landroid/widget/Button;
 
 .field private btnModeFull:Landroid/widget/Button;
@@ -134,21 +132,6 @@
     .param p1, "x1"    # I
 
     invoke-direct {p0, p1}, Ltouka/carlife/Hack;->setFrameRate(I)V
-
-    return-void
-.end method
-
-.method static synthetic access$500(Ltouka/carlife/Hack;)V
-    .locals 2
-    .param p0, "x0"    # Ltouka/carlife/Hack;
-
-    new-instance v0, Ltouka/carlife/CarLifeUpdateChecker;
-
-    iget-object v1, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
-
-    invoke-direct {v0, v1}, Ltouka/carlife/CarLifeUpdateChecker;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v0}, Ltouka/carlife/CarLifeUpdateChecker;->check()V
 
     return-void
 .end method
@@ -284,8 +267,6 @@
     iget-object v0, p0, Ltouka/carlife/Hack;->btnRenderGpu:Landroid/widget/Button;
     invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
     iget-object v0, p0, Ltouka/carlife/Hack;->btnRenderCpu:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnCheckUpdate:Landroid/widget/Button;
     invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
     return-void
 .end method
@@ -502,13 +483,6 @@
     move-result-object v0
     check-cast v0, Landroid/widget/Button;
     iput-object v0, p0, Ltouka/carlife/Hack;->btnRenderCpu:Landroid/widget/Button;
-
-    iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
-    const v1, 0x7f080083
-    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-    move-result-object v0
-    check-cast v0, Landroid/widget/Button;
-    iput-object v0, p0, Ltouka/carlife/Hack;->btnCheckUpdate:Landroid/widget/Button;
 
     const/4 v1, 0x0
     iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;

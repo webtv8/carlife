@@ -495,6 +495,4 @@
     <public type="id" name="btn_frame_rate_60" id="0x7f080080" />
     <public type="id" name="btn_render_gpu" id="0x7f080081" />
     <public type="id" name="btn_render_cpu" id="0x7f080082" />
-    <public type="id" name="btn_check_update" id="0x7f080083" />
-    <public type="id" name="text_repo_url" id="0x7f080084" />
 </resources>
