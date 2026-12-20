@@ -3532,16 +3532,6 @@
 
     move-result-object v1
 
-    const-string v2, ",frame_rate = "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
@@ -3554,18 +3544,13 @@
     invoke-static {v0, p1}, Lcom/hsae/d531mc/carlife/manager/CarLifeManager;->access$2702(Lcom/hsae/d531mc/carlife/manager/CarLifeManager;I)I
 
     .line 2205
-    iget-object v0, p0,Lcom/hsae/d531mc/carlife/manager/CarLifeManager$7;->this$0:Lcom/hsae/d531mc/carlife/manager/CarLifeManager;
+    iget-object v0, p0, Lcom/hsae/d531mc/carlife/manager/CarLifeManager$7;->this$0:Lcom/hsae/d531mc/carlife/manager/CarLifeManager;
 
-    # touka fix: 防止 width<=0 时除零崩溃（异常回调时用安全值 960）
-    const/4 v1, 0x1
-    if-gt p1, v1, :have_width
-    const/16 p1, 0x3c0
-    :have_width
     mul-int/lit16 v1, p2, 0x3c0
 
     div-int/2addr v1, p1
 
-    invoke-static {v0, v1},Lcom/hsae/d531mc/carlife/manager/CarLifeManager;->access$2802(Lcom/hsae/d531mc/carlife/manager/CarLifeManager;I)I
+    invoke-static {v0, v1}, Lcom/hsae/d531mc/carlife/manager/CarLifeManager;->access$2802(Lcom/hsae/d531mc/carlife/manager/CarLifeManager;I)I
 
     .line 2206
     iget-object v0, p0, Lcom/hsae/d531mc/carlife/manager/CarLifeManager$7;->this$0:Lcom/hsae/d531mc/carlife/manager/CarLifeManager;
@@ -3586,17 +3571,6 @@
 
     invoke-interface {v0, v1, v2}, Lcom/hsae/d531mc/carlife/manager/CarLifeListener;->onVideoInitDone(II)V
 
-    sget-object v0, Lcom/hsae/d531mc/carlife/CarLifeActivity;->activity:Landroid/app/Activity;
-
-    instance-of v1, v0, Lcom/hsae/d531mc/carlife/CarLifeActivity;
-
-    if-eqz v1, :skip_frame_rate
-
-    check-cast v0, Lcom/hsae/d531mc/carlife/CarLifeActivity;
-
-    invoke-static {v0}, Ltouka/carlife/FrameRateHelper;->applyAsync(Lcom/hsae/d531mc/carlife/CarLifeActivity;)V
-
-    :skip_frame_rate
     .line 2207
     return-void
 .end method

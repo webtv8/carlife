@@ -12,17 +12,11 @@
 
 .field private btnAutoStartOpen:Landroid/widget/Button;
 
-.field private btnFrameRate30:Landroid/widget/Button;
+.field private btnSizeFull:Landroid/widget/Button;
 
-.field private btnFrameRate60:Landroid/widget/Button;
+.field private btnSizeNewTheme:Landroid/widget/Button;
 
-.field private btnRenderCpu:Landroid/widget/Button;
-
-.field private btnRenderGpu:Landroid/widget/Button;
-
-.field private btnModeFloat:Landroid/widget/Button;
-
-.field private btnModeFull:Landroid/widget/Button;
+.field private btnSizeOldTop:Landroid/widget/Button;
 
 .field private btnStatusBarHide:Landroid/widget/Button;
 
@@ -111,27 +105,6 @@
     .prologue
     .line 19
     invoke-direct {p0, p1}, Ltouka/carlife/Hack;->setAutoStart(Z)V
-
-    return-void
-.end method
-
-.method static synthetic access$300(Ltouka/carlife/Hack;Z)V
-    .locals 0
-    .param p0, "x0"    # Ltouka/carlife/Hack;
-    .param p1, "x1"    # Z
-
-    .prologue
-    invoke-direct {p0, p1}, Ltouka/carlife/Hack;->setWindowMode(Z)V
-
-    return-void
-.end method
-
-.method static synthetic access$400(Ltouka/carlife/Hack;I)V
-    .locals 0
-    .param p0, "x0"    # Ltouka/carlife/Hack;
-    .param p1, "x1"    # I
-
-    invoke-direct {p0, p1}, Ltouka/carlife/Hack;->setFrameRate(I)V
 
     return-void
 .end method
@@ -241,46 +214,73 @@
 .end method
 
 .method private initListener()V
-    .locals 1
+    .locals 2
 
     .prologue
+    .line 101
     iget-object v0, p0, Ltouka/carlife/Hack;->btnStatusBarShow:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->mClickListener:Landroid/view/View$OnClickListener;
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 102
     iget-object v0, p0, Ltouka/carlife/Hack;->btnStatusBarHide:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->mClickListener:Landroid/view/View$OnClickListener;
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 103
     iget-object v0, p0, Ltouka/carlife/Hack;->btnTitleBarShow:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->mClickListener:Landroid/view/View$OnClickListener;
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 104
     iget-object v0, p0, Ltouka/carlife/Hack;->btnTitleBarHide:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->mClickListener:Landroid/view/View$OnClickListener;
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 105
     iget-object v0, p0, Ltouka/carlife/Hack;->btnAutoStartOpen:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->mClickListener:Landroid/view/View$OnClickListener;
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 106
     iget-object v0, p0, Ltouka/carlife/Hack;->btnAutoStartClose:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnModeFloat:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnModeFull:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnFrameRate30:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnFrameRate60:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnRenderGpu:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnRenderCpu:Landroid/widget/Button;
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->bindClickListener(Landroid/widget/Button;)V
-    return-void
-.end method
 
-.method private bindClickListener(Landroid/widget/Button;)V
-    .locals 1
-    .param p1, "button"    # Landroid/widget/Button;
+    iget-object v1, p0, Ltouka/carlife/Hack;->mClickListener:Landroid/view/View$OnClickListener;
 
-    if-eqz p1, :done
-    iget-object v0, p0, Ltouka/carlife/Hack;->mClickListener:Landroid/view/View$OnClickListener;
-    if-eqz v0, :done
-    invoke-virtual {p1, v0}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    :done
+    .line 108
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnSizeFull:Landroid/widget/Button;
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->mClickListener:Landroid/view/View$OnClickListener;
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 109
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnSizeOldTop:Landroid/widget/Button;
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->mClickListener:Landroid/view/View$OnClickListener;
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 110
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnSizeNewTheme:Landroid/widget/Button;
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->mClickListener:Landroid/view/View$OnClickListener;
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 107
     return-void
 .end method
 
@@ -289,8 +289,6 @@
 
     .prologue
     .line 110
-    iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
-    if-eqz v0, :done_screen
     const-string v2, "Hack"
 
     const-string v3, "initScreen"
@@ -352,156 +350,168 @@
     .line 115
     invoke-direct {p0, v1}, Ltouka/carlife/Hack;->onChangeTitleBar(Z)V
 
-    iget-object v2, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
-    invoke-static {v2}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->getCarlifeFloatMode(Landroid/content/Context;)Z
-    move-result v2
-    iget-object v3, p0, Ltouka/carlife/Hack;->mCarLifeActivity:Lcom/hsae/d531mc/carlife/CarLifeActivity;
-    invoke-static {v3, v2}, Ltouka/carlife/WindowModeHelper;->apply(Landroid/app/Activity;Z)V
-
     .line 116
-    
-    :done_screen
     return-void
 .end method
 
 .method private initView()V
-    .locals 3
+    .locals 2
 
     .prologue
     .line 87
     iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
-    if-eqz v0, :done_view
+
     const v1, 0x7f080079
+
     invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
     move-result-object v0
+
     check-cast v0, Landroid/widget/Button;
+
     iput-object v0, p0, Ltouka/carlife/Hack;->btnStatusBarShow:Landroid/widget/Button;
 
     .line 88
     iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
+
     const v1, 0x7f080078
+
     invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
     move-result-object v0
+
     check-cast v0, Landroid/widget/Button;
+
     iput-object v0, p0, Ltouka/carlife/Hack;->btnStatusBarHide:Landroid/widget/Button;
 
     .line 89
     iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
-    if-eqz v0, :status_bar_ready
+
     invoke-static {v0}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->getCarlifeShowStatusBar(Landroid/content/Context;)Z
+
     move-result v0
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->refreshStatusBarButtons(Z)V
-    :status_bar_ready
+
+    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->setStatusBar(Z)V
 
     .line 91
     iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
+
     const v1, 0x7f08007b
+
     invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
     move-result-object v0
+
     check-cast v0, Landroid/widget/Button;
+
     iput-object v0, p0, Ltouka/carlife/Hack;->btnTitleBarShow:Landroid/widget/Button;
 
     .line 92
     iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
+
     const v1, 0x7f08007a
+
     invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
     move-result-object v0
+
     check-cast v0, Landroid/widget/Button;
+
     iput-object v0, p0, Ltouka/carlife/Hack;->btnTitleBarHide:Landroid/widget/Button;
 
     .line 93
     iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
-    if-eqz v0, :title_bar_ready
+
     invoke-static {v0}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->getCarlifeShowTitleBar(Landroid/content/Context;)Z
+
     move-result v0
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->refreshTitleBarButtons(Z)V
-    :title_bar_ready
+
+    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->setTitleBar(Z)V
 
     .line 95
     iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
+
     const v1, 0x7f080077
+
     invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
     move-result-object v0
+
     check-cast v0, Landroid/widget/Button;
+
     iput-object v0, p0, Ltouka/carlife/Hack;->btnAutoStartOpen:Landroid/widget/Button;
 
     .line 96
     iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
+
     const v1, 0x7f080076
+
     invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
     move-result-object v0
+
     check-cast v0, Landroid/widget/Button;
+
     iput-object v0, p0, Ltouka/carlife/Hack;->btnAutoStartClose:Landroid/widget/Button;
 
     .line 97
     iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
-    if-eqz v0, :auto_start_ready
+
     invoke-static {v0}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->getCarlifeAutoStart(Landroid/content/Context;)Z
+
     move-result v0
-    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->refreshAutoStartButtons(Z)V
-    :auto_start_ready
+
+    invoke-direct {p0, v0}, Ltouka/carlife/Hack;->setAutoStart(Z)V
+
+    .line 99
+    iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
+
+    const v1, 0x7f08007d
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/Button;
+
+    iput-object v0, p0, Ltouka/carlife/Hack;->btnSizeFull:Landroid/widget/Button;
+
+    .line 100
+    iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
+
+    const v1, 0x7f08007e
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/Button;
+
+    iput-object v0, p0, Ltouka/carlife/Hack;->btnSizeOldTop:Landroid/widget/Button;
+
+    .line 101
+    iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
+
+    const v1, 0x7f08007f
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/Button;
+
+    iput-object v0, p0, Ltouka/carlife/Hack;->btnSizeNewTheme:Landroid/widget/Button;
+
+    .line 102
+    iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->getCarLifeDisplaySize(Landroid/content/Context;)I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Ltouka/carlife/Hack;->setDisplaySize(I)V
 
     .line 98
-    iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
-    const v1, 0x7f08007d
-    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-    move-result-object v0
-    check-cast v0, Landroid/widget/Button;
-    iput-object v0, p0, Ltouka/carlife/Hack;->btnModeFloat:Landroid/widget/Button;
-
-    iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
-    const v1, 0x7f08007e
-    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-    move-result-object v0
-    check-cast v0, Landroid/widget/Button;
-    iput-object v0, p0, Ltouka/carlife/Hack;->btnModeFull:Landroid/widget/Button;
-
-    iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
-    const v1, 0x7f08007f
-    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-    move-result-object v0
-    check-cast v0, Landroid/widget/Button;
-    iput-object v0, p0, Ltouka/carlife/Hack;->btnFrameRate30:Landroid/widget/Button;
-
-    iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
-    const v1, 0x7f080080
-    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-    move-result-object v0
-    check-cast v0, Landroid/widget/Button;
-    iput-object v0, p0, Ltouka/carlife/Hack;->btnFrameRate60:Landroid/widget/Button;
-
-    iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
-    const v1, 0x7f080081
-    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-    move-result-object v0
-    check-cast v0, Landroid/widget/Button;
-    iput-object v0, p0, Ltouka/carlife/Hack;->btnRenderGpu:Landroid/widget/Button;
-
-    iget-object v0, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
-    const v1, 0x7f080082
-    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-    move-result-object v0
-    check-cast v0, Landroid/widget/Button;
-    iput-object v0, p0, Ltouka/carlife/Hack;->btnRenderCpu:Landroid/widget/Button;
-
-    const/4 v1, 0x0
-    iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
-    if-eqz v0, :mode_ready
-    invoke-static {v0}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->getCarlifeFloatMode(Landroid/content/Context;)Z
-    move-result v1
-    :mode_ready
-    invoke-direct {p0, v1}, Ltouka/carlife/Hack;->applyModeButtons(Z)V
-
-    const/16 v1, 0x3c
-    iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
-    if-eqz v0, :frame_ready
-    invoke-static {v0}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->getCarlifeFrameRate(Landroid/content/Context;)I
-    move-result v1
-    :frame_ready
-    invoke-direct {p0, v1}, Ltouka/carlife/Hack;->refreshFrameRateButtons(I)V
-    invoke-direct {p0, v1}, Ltouka/carlife/Hack;->refreshRenderButtons(I)V
-
-    :done_view
     return-void
 .end method
 
@@ -542,356 +552,369 @@
 
     const/16 v1, 0x400
 
-    iget-object v0, p0, Ltouka/carlife/Hack;->mCarLifeActivity:Lcom/hsae/d531mc/carlife/CarLifeActivity;
+    .line 154
+    if-eqz p1, :cond_0
 
-    if-eqz v0, :goto_0
+    .line 155
+    iget-object v0, p0, Ltouka/carlife/Hack;->mCarLifeActivity:Lcom/hsae/d531mc/carlife/CarLifeActivity;
 
     invoke-virtual {v0}, Lcom/hsae/d531mc/carlife/CarLifeActivity;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
-    if-eqz v0, :goto_0
-
-    .line 154
-    if-eqz p1, :cond_0
-
-    .line 155
     invoke-virtual {v0, v2}, Landroid/view/Window;->addFlags(I)V
 
     .line 156
+    iget-object v0, p0, Ltouka/carlife/Hack;->mCarLifeActivity:Lcom/hsae/d531mc/carlife/CarLifeActivity;
+
+    invoke-virtual {v0}, Lcom/hsae/d531mc/carlife/CarLifeActivity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
     invoke-virtual {v0, v1}, Landroid/view/Window;->clearFlags(I)V
 
     .line 161
     :goto_0
+    iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->getCarLifeDisplaySize(Landroid/content/Context;)I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Ltouka/carlife/Hack;->setDisplaySize(I)V
+
     return-void
 
     .line 158
     :cond_0
+    iget-object v0, p0, Ltouka/carlife/Hack;->mCarLifeActivity:Lcom/hsae/d531mc/carlife/CarLifeActivity;
+
+    invoke-virtual {v0}, Lcom/hsae/d531mc/carlife/CarLifeActivity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
     invoke-virtual {v0, v1}, Landroid/view/Window;->addFlags(I)V
 
     .line 159
+    iget-object v0, p0, Ltouka/carlife/Hack;->mCarLifeActivity:Lcom/hsae/d531mc/carlife/CarLifeActivity;
+
+    invoke-virtual {v0}, Lcom/hsae/d531mc/carlife/CarLifeActivity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
     invoke-virtual {v0, v2}, Landroid/view/Window;->clearFlags(I)V
 
     goto :goto_0
 .end method
 
 .method private onChangeTitleBar(Z)V
-    .locals 4
+    .locals 0
     .param p1, "isShow"    # Z
 
     .prologue
-    const/4 v3, 0x0
-    const/4 v2, -0x1
-    iget-object v1, p0, Ltouka/carlife/Hack;->mMainContainer:Landroid/widget/FrameLayout;
-    if-eqz v1, :goto_0
-    iget-object v1, p0, Ltouka/carlife/Hack;->mRl_head:Landroid/widget/RelativeLayout;
-    if-eqz v1, :goto_0
-    if-eqz p1, :cond_0
-
-    .line 166
-    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
-    const/16 v1, 0x21c
-    invoke-direct {v0, v2, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 167
-    .local v0, "lp":Landroid/widget/LinearLayout$LayoutParams;
-    const/16 v1, 0xe6
-    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    .line 168
-    iget-object v1, p0, Ltouka/carlife/Hack;->mMainContainer:Landroid/widget/FrameLayout;
-    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 169
-    iget-object v1, p0, Ltouka/carlife/Hack;->mRl_head:Landroid/widget/RelativeLayout;
-    invoke-virtual {v1, v3}, Landroid/widget/RelativeLayout;->setVisibility(I)V
-    goto :goto_0
-
-    .line 171
-    .end local v0    # "lp":Landroid/widget/LinearLayout$LayoutParams;
-    :cond_0
-    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
-    invoke-direct {v0, v2, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 172
-    .restart local v0    # "lp":Landroid/widget/LinearLayout$LayoutParams;
-    iput v3, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    .line 173
-    iget-object v1, p0, Ltouka/carlife/Hack;->mMainContainer:Landroid/widget/FrameLayout;
-    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 174
-    iget-object v1, p0, Ltouka/carlife/Hack;->mRl_head:Landroid/widget/RelativeLayout;
-    const/16 v2, 0x8
-    invoke-virtual {v1, v2}, Landroid/widget/RelativeLayout;->setVisibility(I)V
-    goto :goto_0
-
-    :goto_0
     return-void
 .end method
 
-.method private refreshStatusBarButtons(Z)V
-    .locals 3
-    .param p1, "isShow"    # Z
+.method private setAutoStart(Z)V
+    .locals 2
+    .param p1, "isStart"    # Z
 
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnStatusBarShow:Landroid/widget/Button;
-    iget-object v1, p0, Ltouka/carlife/Hack;->btnStatusBarHide:Landroid/widget/Button;
-    if-eqz p1, :hide
+    .prologue
+    .line 143
+    if-eqz p1, :cond_0
 
-    if-eqz v0, :show_btn_done
-    const v2, 0x7f02003e
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    :show_btn_done
-    if-eqz v1, :done
-    const v2, 0x7f02003f
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    goto :done
+    .line 144
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnAutoStartOpen:Landroid/widget/Button;
 
-    :hide
-    if-eqz v0, :hide_btn_done
-    const v2, 0x7f020040
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    :hide_btn_done
-    if-eqz v1, :done
-    const v2, 0x7f02003d
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
+    const v1, 0x7f02003e
 
-    :done
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    .line 145
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnAutoStartClose:Landroid/widget/Button;
+
+    const v1, 0x7f02003f
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    .line 150
+    :goto_0
+    iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
+
+    invoke-static {v0, p1}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->setCarlifeAutoStart(Landroid/content/Context;Z)V
+
+    .line 151
     return-void
+
+    .line 147
+    :cond_0
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnAutoStartOpen:Landroid/widget/Button;
+
+    const v1, 0x7f020040
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    .line 148
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnAutoStartClose:Landroid/widget/Button;
+
+    const v1, 0x7f02003d
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    goto :goto_0
 .end method
 
 .method private setStatusBar(Z)V
     .locals 2
     .param p1, "isShow"    # Z
 
-    invoke-direct {p0, p1}, Ltouka/carlife/Hack;->refreshStatusBarButtons(Z)V
+    .prologue
+    .line 119
+    if-eqz p1, :cond_0
+
+    .line 120
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnStatusBarShow:Landroid/widget/Button;
+
+    const v1, 0x7f02003e
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    .line 121
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnStatusBarHide:Landroid/widget/Button;
+
+    const v1, 0x7f02003f
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    .line 126
+    :goto_0
     invoke-direct {p0, p1}, Ltouka/carlife/Hack;->onChangeStatusBar(Z)V
+
+    .line 127
     iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
+
     invoke-static {v0, p1}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->setCarlifeShowStatusBar(Landroid/content/Context;Z)V
-    invoke-static {v0}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->getCarlifeFloatMode(Landroid/content/Context;)Z
-    move-result v1
-    iget-object v0, p0, Ltouka/carlife/Hack;->mCarLifeActivity:Lcom/hsae/d531mc/carlife/CarLifeActivity;
-    invoke-static {v0, v1}, Ltouka/carlife/WindowModeHelper;->apply(Landroid/app/Activity;Z)V
+
+    .line 128
     return-void
-.end method
 
-.method private refreshTitleBarButtons(Z)V
-    .locals 3
-    .param p1, "isShow"    # Z
+    .line 123
+    :cond_0
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnStatusBarShow:Landroid/widget/Button;
 
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnTitleBarShow:Landroid/widget/Button;
-    iget-object v1, p0, Ltouka/carlife/Hack;->btnTitleBarHide:Landroid/widget/Button;
-    if-eqz p1, :hide
+    const v1, 0x7f020040
 
-    if-eqz v0, :show_btn_done
-    const v2, 0x7f02003e
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    :show_btn_done
-    if-eqz v1, :done
-    const v2, 0x7f02003f
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    goto :done
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
 
-    :hide
-    if-eqz v0, :hide_btn_done
-    const v2, 0x7f020040
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    :hide_btn_done
-    if-eqz v1, :done
-    const v2, 0x7f02003d
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
+    .line 124
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnStatusBarHide:Landroid/widget/Button;
 
-    :done
-    return-void
+    const v1, 0x7f02003d
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    goto :goto_0
 .end method
 
 .method private setTitleBar(Z)V
     .locals 2
     .param p1, "isShow"    # Z
 
-    invoke-direct {p0, p1}, Ltouka/carlife/Hack;->refreshTitleBarButtons(Z)V
+    .prologue
+    .line 131
+    if-eqz p1, :cond_0
+
+    .line 132
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnTitleBarShow:Landroid/widget/Button;
+
+    const v1, 0x7f02003e
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    .line 133
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnTitleBarHide:Landroid/widget/Button;
+
+    const v1, 0x7f02003f
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    .line 138
+    :goto_0
     invoke-direct {p0, p1}, Ltouka/carlife/Hack;->onChangeTitleBar(Z)V
+
+    .line 139
     iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
+
     invoke-static {v0, p1}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->setCarlifeShowTitleBar(Landroid/content/Context;Z)V
+
+    .line 140
     return-void
-.end method
 
-.method private refreshAutoStartButtons(Z)V
-    .locals 3
-    .param p1, "isStart"    # Z
+    .line 135
+    :cond_0
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnTitleBarShow:Landroid/widget/Button;
 
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnAutoStartOpen:Landroid/widget/Button;
-    iget-object v1, p0, Ltouka/carlife/Hack;->btnAutoStartClose:Landroid/widget/Button;
-    if-eqz p1, :close
+    const v1, 0x7f020040
 
-    if-eqz v0, :open_btn_done
-    const v2, 0x7f02003e
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    :open_btn_done
-    if-eqz v1, :done
-    const v2, 0x7f02003f
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    goto :done
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
 
-    :close
-    if-eqz v0, :close_btn_done
-    const v2, 0x7f020040
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    :close_btn_done
-    if-eqz v1, :done
-    const v2, 0x7f02003d
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
+    .line 136
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnTitleBarHide:Landroid/widget/Button;
 
-    :done
-    return-void
-.end method
+    const v1, 0x7f02003d
 
-.method private setAutoStart(Z)V
-    .locals 1
-    .param p1, "isStart"    # Z
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
 
-    invoke-direct {p0, p1}, Ltouka/carlife/Hack;->refreshAutoStartButtons(Z)V
-    iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
-    invoke-static {v0, p1}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->setCarlifeAutoStart(Landroid/content/Context;Z)V
-    return-void
+    goto :goto_0
 .end method
 
 
 # virtual methods
+.method public setDisplaySize(I)V
+    .locals 7
+    .param p1, "size"    # I  0=半屏, 1=大半屏(默认), 2=全屏
+
+    .prologue
+    # v1 = statusTop：状态栏显示时 70，隐藏时 0，与 fitsSystemWindows 顶部 padding 对齐
+    iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->getCarlifeShowStatusBar(Landroid/content/Context;)Z
+
+    move-result v0
+
+    const/16 v1, 0x46
+
+    if-eqz v0, :cond_status_hidden
+
+    const/4 v1, 0x0
+
+    :cond_status_hidden
+    # 默认对应大半屏(1)：x=16, y=statusTop+16, bottom=1016, w=928
+    const/16 v2, 0x3f8
+
+    const/16 v3, 0x10
+
+    const/16 v4, 0x10
+
+    const/16 v5, 0x3a0
+
+    if-eqz p1, :cond_half
+
+    const/4 v0, 0x1
+
+    if-eq p1, v0, :cond_full
+
+    goto :cond_calc
+
+    :cond_half
+    const/16 v2, 0x2d4
+
+    goto :cond_calc
+
+    :cond_full
+    const/16 v2, 0x47e
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, -0x1
+
+    :cond_calc
+    sub-int v6, v2, v1
+
+    sub-int v6, v6, v4
+
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v0, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    iput v3, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    iput v4, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->mMainContainer:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    # 三档均隐藏 CarLife 自带标题栏，与参考图一致
+    iget-object v1, p0, Ltouka/carlife/Hack;->mRl_head:Landroid/widget/RelativeLayout;
+
+    const/16 v0, 0x8
+
+    invoke-virtual {v1, v0}, Landroid/widget/RelativeLayout;->setVisibility(I)V
+
+    # 帮助页按钮未绑定时（initScreen 阶段）跳过高亮，仅应用窗口尺寸
+    iget-object v0, p0, Ltouka/carlife/Hack;->btnSizeFull:Landroid/widget/Button;
+
+    if-nez v0, :cond_save
+
+    const v2, 0x7f020040
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->btnSizeFull:Landroid/widget/Button;
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->btnSizeOldTop:Landroid/widget/Button;
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->btnSizeNewTheme:Landroid/widget/Button;
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    const v2, 0x7f02003e
+
+    if-eqz p1, :cond_hl_half
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->btnSizeFull:Landroid/widget/Button;
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    goto :cond_save
+
+    :cond_hl_half
+    const/4 v0, 0x1
+
+    if-eq p1, v0, :cond_hl_large
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->btnSizeOldTop:Landroid/widget/Button;
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    goto :cond_save
+
+    :cond_hl_large
+    const/4 v0, 0x2
+
+    if-eq p1, v0, :cond_save
+
+    iget-object v1, p0, Ltouka/carlife/Hack;->btnSizeNewTheme:Landroid/widget/Button;
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
+
+    :cond_save
+    iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
+
+    invoke-static {v0, p1}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->setCarLifeDisplaySize(Landroid/content/Context;I)V
+
+    return-void
+.end method
+
 .method public setFragmentView(Landroid/view/View;)V
     .locals 0
     .param p1, "view"    # Landroid/view/View;
 
-    if-eqz p1, :done
+    .prologue
+    .line 75
     iput-object p1, p0, Ltouka/carlife/Hack;->mHelpView:Landroid/view/View;
+
+    .line 76
     invoke-direct {p0}, Ltouka/carlife/Hack;->initView()V
+
+    .line 77
     invoke-direct {p0}, Ltouka/carlife/Hack;->initListener()V
 
-    :done
-    return-void
-.end method
-
-########## [CUSTOM] setWindowMode: float region or fullscreen ##########
-.method private applyModeButtons(Z)V
-    .locals 2
-    .param p1, "isFloat"    # Z
-
-    if-eqz p1, :full
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnModeFloat:Landroid/widget/Button;
-    if-eqz v0, :float_full
-    const v1, 0x7f02003e
-    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
-    :float_full
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnModeFull:Landroid/widget/Button;
-    if-eqz v0, :done
-    const v1, 0x7f02003f
-    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
-    goto :done
-
-    :full
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnModeFloat:Landroid/widget/Button;
-    if-eqz v0, :full_float
-    const v1, 0x7f020040
-    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
-    :full_float
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnModeFull:Landroid/widget/Button;
-    if-eqz v0, :done
-    const v1, 0x7f02003d
-    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundResource(I)V
-
-    :done
-    return-void
-.end method
-
-.method private setWindowMode(Z)V
-    .locals 2
-    .param p1, "isFloat"    # Z
-
-    iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
-    invoke-static {v0, p1}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->setCarlifeFloatMode(Landroid/content/Context;Z)V
-    invoke-direct {p0, p1}, Ltouka/carlife/Hack;->applyModeButtons(Z)V
-    iget-object v0, p0, Ltouka/carlife/Hack;->mCarLifeActivity:Lcom/hsae/d531mc/carlife/CarLifeActivity;
-    invoke-static {v0, p1}, Ltouka/carlife/WindowModeHelper;->apply(Landroid/app/Activity;Z)V
-    return-void
-.end method
-########## [CUSTOM] end ##########
-
-.method private refreshFrameRateButtons(I)V
-    .locals 3
-    .param p1, "frameRate"    # I
-
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnFrameRate30:Landroid/widget/Button;
-    iget-object v1, p0, Ltouka/carlife/Hack;->btnFrameRate60:Landroid/widget/Button;
-    const/16 v2, 0x3c
-    if-ne p1, v2, :use_30
-
-    if-eqz v0, :sel60_30_done
-    const v2, 0x7f02003f
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    :sel60_30_done
-    if-eqz v1, :done
-    const v2, 0x7f02003e
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    goto :done
-
-    :use_30
-    if-eqz v0, :sel30_30_done
-    const v2, 0x7f02003d
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    :sel30_30_done
-    if-eqz v1, :done
-    const v2, 0x7f020040
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-
-    :done
-    return-void
-.end method
-
-.method private setFrameRate(I)V
-    .locals 2
-    .param p1, "frameRate"    # I
-
-    invoke-direct {p0, p1}, Ltouka/carlife/Hack;->refreshFrameRateButtons(I)V
-    invoke-direct {p0, p1}, Ltouka/carlife/Hack;->refreshRenderButtons(I)V
-    iget-object v0, p0, Ltouka/carlife/Hack;->mContext:Landroid/content/Context;
-    if-eqz v0, :skip_save
-    invoke-static {v0, p1}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->setCarlifeFrameRate(Landroid/content/Context;I)V
-    :skip_save
-    iget-object v0, p0, Ltouka/carlife/Hack;->mCarLifeActivity:Lcom/hsae/d531mc/carlife/CarLifeActivity;
-    if-eqz v0, :done
-    invoke-virtual {v0}, Lcom/hsae/d531mc/carlife/CarLifeActivity;->applyFrameRate()V
-    :done
-    return-void
-.end method
-
-.method private refreshRenderButtons(I)V
-    .locals 3
-    .param p1, "frameRate"    # I
-
-    iget-object v0, p0, Ltouka/carlife/Hack;->btnRenderGpu:Landroid/widget/Button;
-    iget-object v1, p0, Ltouka/carlife/Hack;->btnRenderCpu:Landroid/widget/Button;
-    const/16 v2, 0x3c
-    if-ne p1, v2, :use_cpu
-
-    if-eqz v0, :gpu_sel_done
-    const v2, 0x7f02003d
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    :gpu_sel_done
-    if-eqz v1, :done
-    const v2, 0x7f020040
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    goto :done
-
-    :use_cpu
-    if-eqz v0, :cpu_sel_done
-    const v2, 0x7f02003f
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-    :cpu_sel_done
-    if-eqz v1, :done
-    const v2, 0x7f02003e
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundResource(I)V
-
-    :done
+    .line 78
     return-void
 .end method

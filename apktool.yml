@@ -1,5 +1,5 @@
 version: 2.9.3
-apkFileName: carlife.apk
+apkFileName: Carlife.apk
 isFrameworkApk: false
 usesFramework:
   ids:

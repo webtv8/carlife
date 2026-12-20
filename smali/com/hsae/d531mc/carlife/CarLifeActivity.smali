@@ -2583,7 +2583,7 @@
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
-    .locals 6
+    .locals 4
     .param p1, "savedInstanceState"    # Landroid/os/Bundle;
 
     .prologue
@@ -2638,12 +2638,6 @@
     const v0, 0x7f030008
 
     invoke-virtual {p0, v0}, Lcom/hsae/d531mc/carlife/CarLifeActivity;->setContentView(I)V
-
-    ########## [CUSTOM] apply saved display mode (float region / fullscreen) ##########
-    invoke-static {p0}, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->getCarlifeFloatMode(Landroid/content/Context;)Z
-    move-result v0
-    invoke-static {p0, v0}, Ltouka/carlife/WindowModeHelper;->apply(Landroid/app/Activity;Z)V
-    ########## [CUSTOM] end ##########
 
     .line 197
     invoke-static {}, Lcom/hsae/autosdk/viewmontior/ViewMontiorProxy;->getInstance()Lcom/hsae/autosdk/viewmontior/ViewMontiorProxy;
@@ -3476,8 +3470,6 @@
     :goto_1
     iput-boolean v4, p0, Lcom/hsae/d531mc/carlife/CarLifeActivity;->mResumed:Z
 
-    invoke-static {p0}, Ltouka/carlife/FrameRateHelper;->applyAsync(Lcom/hsae/d531mc/carlife/CarLifeActivity;)V
-
     .line 489
     return-void
 
@@ -4105,15 +4097,4 @@
     invoke-virtual {v3, v4}, Landroid/view/View;->setEnabled(Z)V
 
     goto :goto_7
-.end method
-
-.method public applyFrameRate()V
-    .locals 1
-
-    .prologue
-    iget-object v0, p0, Lcom/hsae/d531mc/carlife/CarLifeActivity;->mDisplayFragment:Lcom/hsae/d531mc/carlife/fragment/DisplayFragment;
-    if-eqz v0, :done
-    invoke-virtual {v0}, Lcom/hsae/d531mc/carlife/fragment/DisplayFragment;->applyFrameRate()V
-    :done
-    return-void
 .end method

@@ -90,14 +90,8 @@ WI-FI连接时需打开手机端CarLife应用"</string>
     <string name="text_auto_start">自启动</string>
     <string name="text_open">打开</string>
     <string name="text_close">关闭</string>
-    <string name="text_window_mode">显示模式</string>
-    <string name="text_mode_float">悬浮区域</string>
-    <string name="text_mode_full">全屏</string>
-    <string name="text_frame_rate">刷新率</string>
-    <string name="text_frame_30">关闭</string>
-    <string name="text_frame_60">打开</string>
-    <string name="text_render_mode">投屏渲染模式</string>
-    <string name="text_render_gpu">GPU渲染</string>
-    <string name="text_render_cpu">CPU渲染</string>
-    <string name="text_vehicle_note">本应用为 2021 款北京现代 IX35 专用</string>
+    <string name="text_display_size">显示尺寸</string>
+    <string name="text_size_oldtop">半屏</string>
+    <string name="text_size_newtheme">大半屏</string>
+    <string name="text_size_full">全屏</string>
 </resources>

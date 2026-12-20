@@ -125,10 +125,7 @@
     <item type="id" name="btn_title_bar_hide" />
     <item type="id" name="btn_title_bar_show" />
     <item type="id" name="main_container" />
-    <item type="id" name="btn_mode_float" />
-    <item type="id" name="btn_mode_full" />
-    <item type="id" name="btn_frame_rate_30" />
-    <item type="id" name="btn_frame_rate_60" />
-    <item type="id" name="btn_render_gpu" />
-    <item type="id" name="btn_render_cpu" />
+    <item type="id" name="btn_size_full" />
+    <item type="id" name="btn_size_oldtop" />
+    <item type="id" name="btn_size_newtheme" />
 </resources>

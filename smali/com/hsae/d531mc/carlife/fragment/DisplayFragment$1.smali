@@ -45,17 +45,6 @@
 
     .prologue
     .line 86
-    iget-object v0, p0, Lcom/hsae/d531mc/carlife/fragment/DisplayFragment$1;->this$0:Lcom/hsae/d531mc/carlife/fragment/DisplayFragment;
-
-    invoke-virtual {v0}, Lcom/hsae/d531mc/carlife/fragment/DisplayFragment;->isGpuMode()Z
-
-    move-result v0
-
-    if-eqz v0, :not_gpu_show
-
-    return-void
-
-    :not_gpu_show
     const-string v0, "DisplayFragment"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -134,19 +123,7 @@
 
     move-result-object v1
 
-    iget-object v2, p0, Lcom/hsae/d531mc/carlife/fragment/DisplayFragment$1;->this$0:Lcom/hsae/d531mc/carlife/fragment/DisplayFragment;
-
-    invoke-virtual {v2}, Landroid/app/Fragment;->getActivity()Landroid/app/Activity;
-
-    move-result-object v2
-
-    invoke-static {v1, v2}, Ltouka/carlife/FrameRateHelper;->apply(Landroid/view/Surface;Landroid/content/Context;)V
-
     invoke-interface {v0, v1, p3, p4}, Lcom/hsae/d531mc/carlife/fragment/FragmentListener;->onCarLifeShow(Landroid/view/Surface;II)V
-
-    iget-object v0, p0, Lcom/hsae/d531mc/carlife/fragment/DisplayFragment$1;->this$0:Lcom/hsae/d531mc/carlife/fragment/DisplayFragment;
-
-    invoke-virtual {v0}, Lcom/hsae/d531mc/carlife/fragment/DisplayFragment;->onCpuSurfaceReady()V
 
     .line 92
     :cond_0
@@ -159,17 +136,6 @@
 
     .prologue
     .line 66
-    iget-object v0, p0, Lcom/hsae/d531mc/carlife/fragment/DisplayFragment$1;->this$0:Lcom/hsae/d531mc/carlife/fragment/DisplayFragment;
-
-    invoke-virtual {v0}, Lcom/hsae/d531mc/carlife/fragment/DisplayFragment;->isGpuMode()Z
-
-    move-result v0
-
-    if-eqz v0, :not_gpu_created
-
-    return-void
-
-    :not_gpu_created
     const-string v0, "DisplayFragment"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -219,17 +185,6 @@
 
     .prologue
     .line 96
-    iget-object v0, p0, Lcom/hsae/d531mc/carlife/fragment/DisplayFragment$1;->this$0:Lcom/hsae/d531mc/carlife/fragment/DisplayFragment;
-
-    invoke-virtual {v0}, Lcom/hsae/d531mc/carlife/fragment/DisplayFragment;->isGpuMode()Z
-
-    move-result v0
-
-    if-eqz v0, :not_gpu_destroyed
-
-    return-void
-
-    :not_gpu_destroyed
     iget-object v0, p0, Lcom/hsae/d531mc/carlife/fragment/DisplayFragment$1;->this$0:Lcom/hsae/d531mc/carlife/fragment/DisplayFragment;
 
     const/4 v1, 0x1

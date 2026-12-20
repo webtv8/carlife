@@ -10,11 +10,11 @@
 
 .field public static final CARLIFE_CONNECT_MODE_METHOD:Ljava/lang/String; = "CarLifeConnection"
 
+.field public static final CARLIFE_DISPLAY_SIZE:Ljava/lang/String; = "CarLifeDisplaySize"
+
 .field public static final CARLIFE_SHOW_STATUS_BAR:Ljava/lang/String; = "CarLifeShowStatusBar"
 
 .field public static final CARLIFE_SHOW_TITLE_BAR:Ljava/lang/String; = "CarLifeShowTitleBar"
-
-.field public static final CARLIFE_FLOAT_MODE:Ljava/lang/String; = "CarLifeFloatMode"
 
 .field private static CarLifeConnectMode:I
 
@@ -95,6 +95,26 @@
 
     .line 39
     sget v0, Lcom/hsae/d531mc/carlife/util/ContentResolverUtils;->CarLifeConnectMode:I
+
+    return v0
+.end method
+
+.method public static getCarLifeDisplaySize(Landroid/content/Context;)I
+    .locals 4
+    .param p0, "context"    # Landroid/content/Context;
+
+    .prologue
+    const/4 v1, 0x1
+
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v2
+
+    const-string v3, "CarLifeDisplaySize"
+
+    invoke-static {v2, v3, v1}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    move-result v0
 
     return v0
 .end method
@@ -307,6 +327,23 @@
     goto :goto_0
 .end method
 
+.method public static setCarLifeDisplaySize(Landroid/content/Context;I)V
+    .locals 2
+    .param p0, "context"    # Landroid/content/Context;
+    .param p1, "size"    # I
+
+    .prologue
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v0
+
+    const-string v1, "CarLifeDisplaySize"
+
+    invoke-static {v0, v1, p1}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+
+    return-void
+.end method
+
 .method public static setCarlifeAutoStart(Landroid/content/Context;Z)V
     .locals 3
     .param p0, "context"    # Landroid/content/Context;
@@ -449,76 +486,5 @@
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
     .line 76
-    return-void
-.end method
-
-.method public static setCarlifeFloatMode(Landroid/content/Context;Z)V
-    .locals 3
-    .param p0, "context"    # Landroid/content/Context;
-    .param p1, "isFloat"    # Z
-    .prologue
-    const/4 v0, 0x0
-    if-eqz p1, :cond_done
-    const/4 v0, 0x1
-    :cond_done
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-    move-result-object v1
-    const-string v2, "CarLifeFloatMode"
-    invoke-static {v1, v2, v0}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-    return-void
-.end method
-
-.method public static getCarlifeFloatMode(Landroid/content/Context;)Z
-    .locals 3
-    .param p0, "context"    # Landroid/content/Context;
-    .prologue
-    const/4 v0, 0x1
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-    move-result-object v1
-    const-string v2, "CarLifeFloatMode"
-    invoke-static {v1, v2, v0}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-    move-result v1
-    if-eq v1, v0, :cond_done
-    const/4 v0, 0x0
-    :cond_done
-    return v0
-.end method
-
-.method public static getCarlifeFrameRate(Landroid/content/Context;)I
-    .locals 3
-    .param p0, "context"    # Landroid/content/Context;
-
-    .prologue
-    const/16 v0, 0x1e
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-    move-result-object v1
-    const-string v2, "CarLifeFrameRate"
-    invoke-static {v1, v2, v0}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-    move-result v0
-    const/16 v1, 0x3c
-    if-eq v0, v1, :check_30
-    const/16 v0, 0x3c
-    goto :done
-    :check_30
-    const/16 v0, 0x1e
-    :done
-    return v0
-.end method
-
-.method public static setCarlifeFrameRate(Landroid/content/Context;I)V
-    .locals 3
-    .param p0, "context"    # Landroid/content/Context;
-    .param p1, "frameRate"    # I
-
-    .prologue
-    const/16 v0, 0x1e
-    const/16 v1, 0x3c
-    if-ne p1, v1, :write
-    move v0, v1
-    :write
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-    move-result-object v1
-    const-string v2, "CarLifeFrameRate"
-    invoke-static {v1, v2, v0}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     return-void
 .end method

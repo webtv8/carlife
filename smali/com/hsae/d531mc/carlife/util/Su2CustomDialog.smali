@@ -374,8 +374,6 @@
     :pswitch_0
     iget-object v0, p0, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog;->mDialogBtnListener:Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$OnDialogBtnListener;
 
-    if-eqz v0, :pswitch_done
-
     invoke-interface {v0}, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$OnDialogBtnListener;->onLeftBtnClick()V
 
     goto :goto_0
@@ -383,8 +381,6 @@
     .line 308
     :pswitch_1
     iget-object v0, p0, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog;->mDialogBtnListener:Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$OnDialogBtnListener;
-
-    if-eqz v0, :pswitch_done
 
     invoke-interface {v0}, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$OnDialogBtnListener;->onCenBtnClick()V
 
@@ -394,8 +390,6 @@
     :pswitch_2
     iget-object v0, p0, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog;->mDialogBtnListener:Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$OnDialogBtnListener;
 
-    if-eqz v0, :pswitch_done
-
     invoke-interface {v0}, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$OnDialogBtnListener;->onRightBtnClick()V
 
     goto :goto_0
@@ -403,8 +397,6 @@
     .line 314
     :pswitch_3
     iget-object v0, p0, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog;->mDialogSingleBtnListener:Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$onDiaglogSingleBtnLisenter;
-
-    if-eqz v0, :pswitch_done
 
     invoke-interface {v0}, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$onDiaglogSingleBtnLisenter;->onSingleBtnClick()V
 
@@ -414,9 +406,6 @@
     :pswitch_4
     invoke-virtual {p0}, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog;->dismiss()V
 
-    goto :goto_0
-
-    :pswitch_done
     goto :goto_0
 
     .line 303
@@ -560,25 +549,19 @@
 .end method
 
 .method public setCloseDelay()V
-    .locals 4
+    .locals 2
 
     .prologue
     .line 269
-    new-instance v0, Landroid/os/Handler;
-
-    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
-
-    move-result-object v1
-
-    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+    new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$1;
 
     invoke-direct {v1, p0}, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$1;-><init>(Lcom/hsae/d531mc/carlife/util/Su2CustomDialog;)V
 
-    const-wide/16 v2, 0xbb8
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
-    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
     .line 281
     return-void

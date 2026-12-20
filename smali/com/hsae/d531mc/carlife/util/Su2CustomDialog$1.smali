@@ -37,23 +37,40 @@
 
 # virtual methods
 .method public run()V
-    .locals 1
+    .locals 3
 
     .prologue
+    .line 273
+    const-wide/16 v1, 0xbb8
+
+    :try_start_0
+    invoke-static {v1, v2}, Ljava/lang/Thread;->sleep(J)V
+    :try_end_0
+    .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
+
     .line 277
-    iget-object v0, p0, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$1;->this$0:Lcom/hsae/d531mc/carlife/util/Su2CustomDialog;
+    :goto_0
+    const-string v1, "Su2CustomDialog"
 
-    invoke-virtual {v0}, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog;->isShowing()Z
+    const-string v2, "dismiss!"
 
-    move-result v0
-
-    if-eqz v0, :done
+    invoke-static {v1, v2}, Lcom/hsae/d531mc/carlife/util/LogUtils;->d(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 278
-    iget-object v0, p0, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$1;->this$0:Lcom/hsae/d531mc/carlife/util/Su2CustomDialog;
+    iget-object v1, p0, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog$1;->this$0:Lcom/hsae/d531mc/carlife/util/Su2CustomDialog;
 
-    invoke-virtual {v0}, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog;->dismiss()V
+    invoke-virtual {v1}, Lcom/hsae/d531mc/carlife/util/Su2CustomDialog;->dismiss()V
 
-    :done
+    .line 279
     return-void
+
+    .line 274
+    :catch_0
+    move-exception v0
+
+    .line 275
+    .local v0, "e":Ljava/lang/InterruptedException;
+    invoke-virtual {v0}, Ljava/lang/InterruptedException;->printStackTrace()V
+
+    goto :goto_0
 .end method

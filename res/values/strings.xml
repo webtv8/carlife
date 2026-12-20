@@ -90,14 +90,8 @@ Please try again after ending the call"</string>
     <string name="text_auto_start">Auto Start</string>
     <string name="text_open">Open</string>
     <string name="text_close">Close</string>
-    <string name="text_window_mode">Display Mode</string>
-    <string name="text_mode_float">Floating</string>
-    <string name="text_mode_full">Fullscreen</string>
-    <string name="text_frame_rate">刷新率</string>
-    <string name="text_frame_30">关闭</string>
-    <string name="text_frame_60">打开</string>
-    <string name="text_render_mode">投屏渲染模式</string>
-    <string name="text_render_gpu">GPU渲染</string>
-    <string name="text_render_cpu">CPU渲染</string>
-    <string name="text_vehicle_note">本应用为 2021 款北京现代 IX35 专用</string>
+    <string name="text_display_size">Display Size</string>
+    <string name="text_size_full">Full</string>
+    <string name="text_size_newtheme">Large</string>
+    <string name="text_size_oldtop">Half</string>
 </resources>

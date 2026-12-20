@@ -43,106 +43,119 @@
 
     .prologue
     const/4 v2, 0x1
+
     const/4 v1, 0x0
 
+    .line 36
     invoke-virtual {p1}, Landroid/view/View;->getId()I
+
     move-result v0
 
-    sparse-switch v0, :sswitch_data_0
+    const v1, 0x7f08007d
+
+    if-eq v0, v1, :cond_0
+
+    const/4 v1, 0x2
+
+    iget-object v2, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
+
+    invoke-virtual {v2, v1}, Ltouka/carlife/Hack;->setDisplaySize(I)V
+
+    return-void
+
+    :cond_0
+    const v1, 0x7f08007e
+
+    if-eq v0, v1, :cond_1
+
+    const/4 v1, 0x0
+
+    iget-object v2, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
+
+    invoke-virtual {v2, v1}, Ltouka/carlife/Hack;->setDisplaySize(I)V
+
+    return-void
+
+    :cond_1
+    const v1, 0x7f08007f
+
+    if-eq v0, v1, :cond_2
+
+    const/4 v1, 0x1
+
+    iget-object v2, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
+
+    invoke-virtual {v2, v1}, Ltouka/carlife/Hack;->setDisplaySize(I)V
+
+    return-void
+
+    :cond_2
+    const/4 v2, 0x1
+
+    const/4 v1, 0x0
+
+    packed-switch v0, :pswitch_data_0
 
     .line 56
     :goto_0
     return-void
 
-    :sswitch_0
-    # btn_status_bar_show (0x79) -> setStatusBar(true)
+    .line 38
+    :pswitch_0
     iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
+
     invoke-static {v0, v2}, Ltouka/carlife/Hack;->access$000(Ltouka/carlife/Hack;Z)V
+
     goto :goto_0
 
-    :sswitch_1
-    # btn_status_bar_hide (0x78) -> setStatusBar(false)
+    .line 41
+    :pswitch_1
     iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
+
     invoke-static {v0, v1}, Ltouka/carlife/Hack;->access$000(Ltouka/carlife/Hack;Z)V
+
     goto :goto_0
 
-    :sswitch_2
-    # btn_title_bar_show (0x7b) -> setTitleBar(true)
+    .line 44
+    :pswitch_2
     iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
+
     invoke-static {v0, v2}, Ltouka/carlife/Hack;->access$100(Ltouka/carlife/Hack;Z)V
+
     goto :goto_0
 
-    :sswitch_3
-    # btn_title_bar_hide (0x7a) -> setTitleBar(false)
+    .line 47
+    :pswitch_3
     iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
+
     invoke-static {v0, v1}, Ltouka/carlife/Hack;->access$100(Ltouka/carlife/Hack;Z)V
+
     goto :goto_0
 
-    :sswitch_4
-    # btn_auto_start_open (0x77) -> setAutoStart(true)
+    .line 50
+    :pswitch_4
     iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
+
     invoke-static {v0, v2}, Ltouka/carlife/Hack;->access$200(Ltouka/carlife/Hack;Z)V
+
     goto :goto_0
 
-    :sswitch_5
-    # btn_auto_start_close (0x76) -> setAutoStart(false)
+    .line 53
+    :pswitch_5
     iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
+
     invoke-static {v0, v1}, Ltouka/carlife/Hack;->access$200(Ltouka/carlife/Hack;Z)V
+
     goto :goto_0
 
-    :sswitch_6
-    # btn_mode_float (0x7d) -> setWindowMode(true)
-    iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
-    invoke-static {v0, v2}, Ltouka/carlife/Hack;->access$300(Ltouka/carlife/Hack;Z)V
-    goto :goto_0
-
-    :sswitch_7
-    # btn_mode_full (0x7e) -> setWindowMode(false)
-    iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
-    invoke-static {v0, v1}, Ltouka/carlife/Hack;->access$300(Ltouka/carlife/Hack;Z)V
-    goto :goto_0
-
-    :sswitch_8
-    # btn_frame_rate_30 (0x7f) -> setFrameRate(30)
-    iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
-    const/16 v1, 0x1e
-    invoke-static {v0, v1}, Ltouka/carlife/Hack;->access$400(Ltouka/carlife/Hack;I)V
-    goto :goto_0
-
-    :sswitch_9
-    # btn_frame_rate_60 (0x80) -> setFrameRate(60)
-    iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
-    const/16 v1, 0x3c
-    invoke-static {v0, v1}, Ltouka/carlife/Hack;->access$400(Ltouka/carlife/Hack;I)V
-    goto :goto_0
-
-    :sswitch_10
-    # btn_render_gpu (0x81) -> 60fps GPU render
-    iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
-    const/16 v1, 0x3c
-    invoke-static {v0, v1}, Ltouka/carlife/Hack;->access$400(Ltouka/carlife/Hack;I)V
-    goto :goto_0
-
-    :sswitch_11
-    # btn_render_cpu (0x82) -> 30fps CPU direct
-    iget-object v0, p0, Ltouka/carlife/Hack$1;->this$0:Ltouka/carlife/Hack;
-    const/16 v1, 0x1e
-    invoke-static {v0, v1}, Ltouka/carlife/Hack;->access$400(Ltouka/carlife/Hack;I)V
-    goto :goto_0
-
-    :sswitch_data_0
-    .sparse-switch
-        0x7f080076 -> :sswitch_5
-        0x7f080077 -> :sswitch_4
-        0x7f080078 -> :sswitch_1
-        0x7f080079 -> :sswitch_0
-        0x7f08007a -> :sswitch_3
-        0x7f08007b -> :sswitch_2
-        0x7f08007d -> :sswitch_6
-        0x7f08007e -> :sswitch_7
-        0x7f08007f -> :sswitch_8
-        0x7f080080 -> :sswitch_9
-        0x7f080081 -> :sswitch_10
-        0x7f080082 -> :sswitch_11
-    .end sparse-switch
+    .line 36
+    :pswitch_data_0
+    .packed-switch 0x7f080076
+        :pswitch_5
+        :pswitch_4
+        :pswitch_1
+        :pswitch_0
+        :pswitch_3
+        :pswitch_2
+    .end packed-switch
 .end method

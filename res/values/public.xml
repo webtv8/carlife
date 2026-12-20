@@ -353,9 +353,10 @@
     <public type="string" name="text_auto_start" id="0x7f060052" />
     <public type="string" name="text_open" id="0x7f060053" />
     <public type="string" name="text_close" id="0x7f060054" />
-    <public type="string" name="text_window_mode" id="0x7f060055" />
-    <public type="string" name="text_mode_float" id="0x7f060056" />
-    <public type="string" name="text_mode_full" id="0x7f060057" />
+    <public type="string" name="text_display_size" id="0x7f060055" />
+    <public type="string" name="text_size_full" id="0x7f060056" />
+    <public type="string" name="text_size_newtheme" id="0x7f060057" />
+    <public type="string" name="text_size_oldtop" id="0x7f060058" />
     <public type="style" name="Animation" id="0x7f070000" />
     <public type="style" name="AppTheme" id="0x7f070001" />
     <public type="style" name="AppThemeNew" id="0x7f070002" />
@@ -489,10 +490,7 @@
     <public type="id" name="btn_title_bar_hide" id="0x7f08007a" />
     <public type="id" name="btn_title_bar_show" id="0x7f08007b" />
     <public type="id" name="main_container" id="0x7f08007c" />
-    <public type="id" name="btn_mode_float" id="0x7f08007d" />
-    <public type="id" name="btn_mode_full" id="0x7f08007e" />
-    <public type="id" name="btn_frame_rate_30" id="0x7f08007f" />
-    <public type="id" name="btn_frame_rate_60" id="0x7f080080" />
-    <public type="id" name="btn_render_gpu" id="0x7f080081" />
-    <public type="id" name="btn_render_cpu" id="0x7f080082" />
+    <public type="id" name="btn_size_full" id="0x7f08007d" />
+    <public type="id" name="btn_size_oldtop" id="0x7f08007e" />
+    <public type="id" name="btn_size_newtheme" id="0x7f08007f" />
 </resources>

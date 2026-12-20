@@ -1374,13 +1374,10 @@
 
     move-result-object v1
 
-    if-eqz v1, :skip_hack_view
-
     iget-object v2, p0, Lcom/hsae/d531mc/carlife/fragment/HelpFragment;->mView:Landroid/view/View;
 
     invoke-virtual {v1, v2}, Ltouka/carlife/Hack;->setFragmentView(Landroid/view/View;)V
 
-    :skip_hack_view
     return-object v6
 
     .line 203
